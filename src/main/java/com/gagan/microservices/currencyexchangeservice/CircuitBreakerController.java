@@ -20,7 +20,7 @@ public class CircuitBreakerController {
     @Retry(name = "sample-api", fallbackMethod = "aHardCodedFallbackMethod")
     public String sampleApiForRetry() {
         logger.info("Sample API call received - /sample-api-demo-retry");
-        ResponseEntity<String> forEntity = new RestTemplate().getForEntity("http://locahost:8080/non-working-app", String.class);
+        ResponseEntity<String> forEntity = new RestTemplate().getForEntity("http://localhost:8080/non-working-app", String.class);
         return forEntity.getBody();
     }
 
@@ -28,7 +28,7 @@ public class CircuitBreakerController {
     @CircuitBreaker(name = "sample-api", fallbackMethod = "aHardCodedFallbackMethod")
     public String sampleApiForCircuitBreaker() {
         logger.info("Sample API call received - /sample-api-demo-circuit-breaker");
-        ResponseEntity<String> forEntity = new RestTemplate().getForEntity("http://locahost:8080/non-working-app", String.class);
+        ResponseEntity<String> forEntity = new RestTemplate().getForEntity("http://localhost:8080/non-working-app", String.class);
         return forEntity.getBody();
     }
 
